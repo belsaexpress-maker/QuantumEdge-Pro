@@ -1,0 +1,21 @@
+QuantumEdge Pro Recovery Baseline
+
+Bu paket ZIP içindeki Git geçmişinde bulunan en eski temiz kayıt olan 0c754dc (2026-07-05 "QuantumEdge Pro stabil yedek") üzerinden çıkarıldı.
+Git geçmişinde 2026-07-03 veya 2026-06-25 tarihli commit bulunmadığı için birebir tarih dönüşü yapılamadı.
+Ama dosya zamanlarına göre 2026-06-25 - 2026-07-03 arasında oluşturulan/çalışan çekirdek yapı bu baseline üstünden yeniden kurulacak.
+
+Korunacak hedef mantık:
+- Sade çalışan bot motoru
+- Gate.io TESTNET/PAPER
+- Spot botlar
+- Market canlı veri
+- Paper Trading
+- Manuel bot start/stop
+
+Sonradan güvenli şekilde tekrar eklenecekler:
+- IOC emir sistemi
+- filled_amount kontrolü
+- avg_deal_price ile PnL
+- Quantum Pro Spot botlar
+- Portfolio Manager
+- Quantum AI Engine v2
