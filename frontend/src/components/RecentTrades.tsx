@@ -8,7 +8,7 @@ const trades: TradeRow[] = [
   { price: 67180, amount: 0.032, side: "buy", time: "22:40:21" },
 ];
 
-export default function RecentTrades() {
+export default function RecentTrades({ symbol: _symbol }: { symbol?: string }) {
   return (
     <div className="rounded-3xl border border-white/10 bg-[#070b1f]/90 p-5 shadow-2xl shadow-black/30">
       <h3 className="mb-4 text-xl font-bold">Recent Trades</h3>

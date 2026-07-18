@@ -1,0 +1,9 @@
+{
+  "trading_day": "2026-07-18",
+  "daily_realized_pnl": 0.0,
+  "consecutive_losses": 0,
+  "last_trade_at": null,
+  "emergency_stop": false,
+  "emergency_reason": null,
+  "emergency_at": null
+}

@@ -11,6 +11,11 @@ export async function startQuantumProBot(payload: {
   target_percent: number;
   max_loss_percent: number;
   compound: boolean;
+  execution_mode: "PAPER" | "LIVE";
+  leverage: number;
+  symbol?: string;
+  tp_percent?: number;
+  sl_percent?: number;
 }) {
   const response = await api.post("/quantum-pro-bots/start", payload);
   return response.data;

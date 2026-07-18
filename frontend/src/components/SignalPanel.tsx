@@ -1,25 +1,44 @@
+import { BrainCircuit, ChevronRight } from "lucide-react";
 import type { MarketItem } from "../types/market";
 
 export default function SignalPanel({ items }: { items: MarketItem[] }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#070b1f] p-5">
-      <h3 className="mb-4 text-xl font-bold">AI Signal Center</h3>
+    <div className="dashboard-content-panel">
+      <div className="dashboard-content-title">
+        <div>
+          <span>QUANTUM AI</span>
+          <h3>Signal Center</h3>
+        </div>
+        <BrainCircuit size={20} />
+      </div>
 
-      <div className="space-y-3">
-        {items.map((item) => (
-          <div
-            key={item.symbol}
-            className="rounded-2xl border border-white/10 bg-white/5 p-4"
-          >
-            <div className="flex justify-between">
-              <strong>{item.symbol}</strong>
-              <span className="text-cyan-300">{item.signal}</span>
+      <div className="dashboard-signal-list">
+        {items.slice(0, 7).map((item) => {
+          const change = Number(item.change_24h || 0);
+          const signal = String(item.signal || "WAIT").toUpperCase();
+
+          return (
+            <div key={item.symbol} className="dashboard-signal-row">
+              <div>
+                <strong>{item.symbol}</strong>
+                <small className={change >= 0 ? "is-positive" : "is-negative"}>
+                  {change >= 0 ? "+" : ""}
+                  {change.toFixed(2)}%
+                </small>
+              </div>
+
+              <span className={`dashboard-signal-badge signal-${signal.toLowerCase()}`}>
+                {signal}
+              </span>
+
+              <ChevronRight size={16} />
             </div>
-            <p className="mt-2 text-sm text-slate-400">
-              24h change: {item.change_24h}%
-            </p>
-          </div>
-        ))}
+          );
+        })}
+
+        {items.length === 0 && (
+          <div className="dashboard-empty-state">AI sinyalleri bekleniyor.</div>
+        )}
       </div>
     </div>
   );

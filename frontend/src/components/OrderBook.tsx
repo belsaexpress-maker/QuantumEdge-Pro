@@ -4,7 +4,7 @@ import type { MarketItem, MarketOverview } from "../types/market";
 
 type Category = "all" | "crypto" | "stocks" | "indices" | "commodities" | "forex";
 
-export default function MarketsPage() {
+export default function MarketsPage({ symbol: _symbol }: { symbol?: string }) {
   const [market, setMarket] = useState<MarketOverview | null>(null);
   const [category, setCategory] = useState<Category>("all");
   const [search, setSearch] = useState("");

@@ -1,3 +1,5 @@
+import { Newspaper, Radio } from "lucide-react";
+
 type NewsItem = {
   title: string;
   category: string;
@@ -8,24 +10,40 @@ type NewsItem = {
 
 export default function NewsPanel({ news }: { news: NewsItem[] }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#070b1f] p-5">
-      <h3 className="mb-4 text-xl font-bold">Latest News</h3>
+    <div className="dashboard-content-panel">
+      <div className="dashboard-content-title">
+        <div>
+          <span>MARKET FEED</span>
+          <h3>Latest News</h3>
+        </div>
+        <Newspaper size={20} />
+      </div>
 
-      <div className="space-y-3">
-        {news.map((item, index) => (
-          <div
-            key={index}
-            className="rounded-2xl border border-white/10 bg-white/5 p-4"
-          >
-            <div className="flex justify-between gap-3">
-              <h4 className="font-semibold">{item.title}</h4>
-              <span className="text-sm text-cyan-300">{item.category}</span>
+      <div className="dashboard-news-list">
+        {news.slice(0, 6).map((item, index) => (
+          <div key={index} className="dashboard-news-row">
+            <div className="dashboard-news-icon">
+              <Radio size={15} />
             </div>
-            <p className="mt-2 text-sm text-slate-400">
-              Impact: {item.impact} • Sentiment: {item.sentiment}
-            </p>
+
+            <div>
+              <div className="dashboard-news-meta">
+                <span>{item.category || "MARKET"}</span>
+                <small>{item.source || "LIVE FEED"}</small>
+              </div>
+              <h4>{item.title}</h4>
+              <p>
+                Impact: {item.impact} · Sentiment: {item.sentiment}
+              </p>
+            </div>
           </div>
         ))}
+
+        {news.length === 0 && (
+          <div className="dashboard-empty-state">
+            Haber akışı bekleniyor.
+          </div>
+        )}
       </div>
     </div>
   );

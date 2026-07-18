@@ -1,0 +1,67 @@
+QUANTUMEDGE ELITE 15 + TRADINGVIEW STYLE 7 BOTS
+================================================
+
+UYGULANAN BOTLAR
+
+1. Spot Grid Bot
+2. Scalping Bot
+3. DCA Bot
+4. Momentum Bot
+5. Breakout Bot
+6. Mean Reversion Bot
+7. Quantum AI Bot
+
+ELITE 15 HAVUZU
+
+BTC, ETH, SOL, XRP, BNB, DOGE, ADA, AVAX, LINK, SUI,
+TRX, LTC, BCH, DOT, TON
+
+ÇALIŞMA PRENSİBİ
+
+- Botlar artık 500 riskli coin arasından işlem kovalamaz.
+- Yalnızca yüksek likiditeli 15 coin analiz edilir.
+- 5 dakikalık Gate.io mumları kullanılır.
+- EMA20/50/200, RSI, MACD, Bollinger, VWAP, ATR ve hacim hesaplanır.
+- Minimum sinyal skoru oluşmadan emir açılmaz.
+- Pozisyon kapanınca aynı coin 15 dakika cooldown'a girer.
+- Yeni doğrulanmış sinyal yoksa bot işlem açmadan bekler.
+- Aşırı volatilite fırsat olarak değil risk olarak puan düşürür.
+
+ÖNEMLİ
+
+Bu sistem TradingView API'sine bağlanmaz. TradingView'de yaygın kullanılan
+göstergeleri Gate.io mum verileri üzerinde yerel olarak hesaplar.
+Gerçek TradingView webhook bağlantısı ayrı bir entegrasyondur.
+
+.env EKLE
+
+ELITE_COIN_POOL=BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,BNBUSDT,DOGEUSDT,ADAUSDT,AVAXUSDT,LINKUSDT,SUIUSDT,TRXUSDT,LTCUSDT,BCHUSDT,DOTUSDT,TONUSDT
+ELITE_SIGNAL_TIMEFRAME=5m
+ELITE_SIGNAL_CANDLE_LIMIT=220
+ELITE_MIN_SIGNAL_SCORE=68
+ELITE_SYMBOL_COOLDOWN_SECONDS=900
+ELITE_ANALYSIS_CACHE_SECONDS=20
+
+KURULUM
+
+backend/app -> projenin backend/app klasörü
+frontend/src -> projenin frontend/src klasörü
+
+Backend:
+cd C:\Users\pc\Desktop\QuantumEdge-Pro\backend
+C:\Python314\python.exe -m uvicorn app.main:app --reload
+
+Frontend:
+cd C:\Users\pc\Desktop\QuantumEdge-Pro\frontend
+Remove-Item node_modules\.vite -Recurse -Force -ErrorAction SilentlyContinue
+npm run dev
+
+KONTROL
+
+GET /bots/elite-pool
+GET /bots/elite-analysis/BTCUSDT/MOMENTUM
+
+İLK TEST
+
+Önce PAPER modunda çalıştır.
+Sinyal yok mesajı normaldir; bot körlemesine işlem açmamalıdır.

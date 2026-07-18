@@ -60,16 +60,31 @@ export type RunningBot = {
   auto_select: boolean;
   auto_reentry: boolean;
   trading_mode?: string;
+  market_type?: string;
+  leverage?: number;
   last_action: string;
   orders: BotOrder[];
   created_at: string;
   updated_at: string;
+  signal_score?: number;
+  signal_direction?: string;
+  signal_reasons?: string[];
+  signal_indicators?: Record<string, unknown>;
+  elite_pool?: boolean;
+  timeframe?: string;
 };
 
 export type BotsResponse = {
   mode: string;
   templates: BotTemplate[];
   running: RunningBot[];
+  elite_pool?: {
+    symbols: string[];
+    count: number;
+    timeframe: string;
+    minimum_score: number;
+    cooldown_seconds: number;
+  };
 };
 
 export type StartBotPayload = {
@@ -83,4 +98,7 @@ export type StartBotPayload = {
   max_daily_trades: number;
   tp_percent: number;
   sl_percent: number;
+  execution_mode: "PAPER" | "TESTNET" | "LIVE";
+  leverage: number;
+  market_type: "SPOT" | "FUTURES";
 };

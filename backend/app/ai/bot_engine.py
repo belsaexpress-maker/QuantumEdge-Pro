@@ -7,6 +7,8 @@ from app.ai.bot_strategy_engine import (
     should_open_position,
 )
 from app.ai.scanner_engine import get_scanner_results, scan_all_market
+from app.ai.elite_coin_engine import elite_coin_engine
+from app.core.safe_coin_universe import is_safe_coin, normalize_contract, safe_coin_universe
 from app.market_engine.market_manager import get_market_snapshot
 from app.trading.trade_executor import execute_trade, get_trading_mode
 
@@ -28,6 +30,8 @@ def list_bots():
         "mode": get_trading_mode(),
         "templates": get_bot_templates(),
         "running": bot_state["bots"],
+        "elite_pool": elite_coin_engine.pool_snapshot(),
+        "strict_safe_pool": list(safe_coin_universe()),
     }
 
 
@@ -42,23 +46,52 @@ def start_bot(
     max_daily_trades=100,
     tp_percent=0.25,
     sl_percent=0.7,
+    execution_mode="PAPER",
+    leverage=3,
+    market_type="SPOT",
 ):
     template = next((b for b in get_bot_templates() if b["id"] == bot_id), None)
 
     if not template:
         return {"error": "Bot bulunamadı"}
 
-    selected_symbol = select_best_symbol(symbol, auto_select, template["strategy"])
+    selected_symbol = select_best_symbol(
+        symbol,
+        auto_select,
+        template["strategy"],
+    )
+
+    if not selected_symbol:
+        return {
+            "error": (
+                "Elite 15 coin havuzunda şu anda stratejiye uygun "
+                "doğrulanmış sinyal yok. Bot işlem açmadan beklemeli."
+            ),
+            "waiting_for_signal": True,
+        }
+
     price = find_price(selected_symbol)
 
     if price <= 0:
         return {"error": "Canlı fiyat bulunamadı"}
 
     quantity = amount_usd / price
-    order_result = execute_trade(selected_symbol, "BUY", price, quantity)
+    execution_mode = str(execution_mode).upper()
+    order_result = execute_trade(
+        selected_symbol, "BUY", price, quantity,
+        mode_override=execution_mode, source="bots", bot_id=f"{bot_id}-{len(bot_state['bots']) + 1}",
+        amount_usd=amount_usd, leverage=leverage,
+        tp_percent=tp_percent, sl_percent=sl_percent,
+    )
 
     if order_result.get("error"):
         return order_result
+
+    signal_analysis = elite_coin_engine.analyze(
+        selected_symbol,
+        template["strategy"],
+    )
+    elite_coin_engine.mark_used(selected_symbol)
 
     grid_levels = []
     if template["strategy"] == "GRID":
@@ -87,9 +120,9 @@ def start_bot(
         "dca_count": 0,
         "grid_levels": grid_levels,
         "grid_completed": 0,
-        "entry_price": round(price, 8),
-        "current_price": round(price, 8),
-        "quantity": round(quantity, 8),
+        "entry_price": round(float(order_result.get("entry_price", price)), 8),
+        "current_price": round(float(order_result.get("entry_price", price)), 8),
+        "quantity": round(float(order_result.get("quantity", quantity)), 8),
         "status": "RUNNING",
         "position_status": "OPEN",
         "risk": template["risk"],
@@ -101,8 +134,16 @@ def start_bot(
         "price_change_percent": 0,
         "auto_select": auto_select,
         "auto_reentry": auto_reentry,
-        "trading_mode": get_trading_mode(),
+        "trading_mode": execution_mode,
+        "market_type": str(market_type).upper(),
+        "leverage": int(leverage),
         "last_action": "BUY_OPENED",
+        "signal_score": signal_analysis.get("score", 0),
+        "signal_direction": signal_analysis.get("direction", "WAIT"),
+        "signal_reasons": signal_analysis.get("reasons", []),
+        "signal_indicators": signal_analysis.get("indicators", {}),
+        "elite_pool": True,
+        "timeframe": elite_coin_engine.timeframe,
         "last_order_response": order_result,
         "orders": [
             make_order_log("BUY", selected_symbol, price, quantity, None, "BOT_START")
@@ -139,6 +180,59 @@ def stop_bot(bot_instance_id):
 
     return {"message": "Bot stopped", "mode": get_trading_mode(), "bot": bot}
 
+
+
+def update_bot_settings(
+    bot_instance_id,
+    amount_usd=None,
+    tp_percent=None,
+    sl_percent=None,
+    leverage=None,
+    auto_reentry=None,
+):
+    bot = next((b for b in bot_state["bots"] if b["id"] == bot_instance_id), None)
+
+    if not bot:
+        return {"error": "Çalışan bot bulunamadı"}
+
+    if amount_usd is not None:
+        value = float(amount_usd)
+        if value <= 0:
+            return {"error": "İşlem tutarı 0'dan büyük olmalı"}
+        bot["amount_usd"] = round(value, 2)
+
+    if tp_percent is not None:
+        value = float(tp_percent)
+        if value <= 0:
+            return {"error": "TP oranı 0'dan büyük olmalı"}
+        bot["tp_percent"] = value
+
+    if sl_percent is not None:
+        value = float(sl_percent)
+        if value <= 0:
+            return {"error": "SL oranı 0'dan büyük olmalı"}
+        bot["sl_percent"] = value
+
+    if leverage is not None:
+        value = int(leverage)
+        if value < 1 or value > 20:
+            return {"error": "Kaldıraç 1x ile 20x arasında olmalı"}
+        bot["leverage"] = value
+
+    if auto_reentry is not None:
+        bot["auto_reentry"] = bool(auto_reentry)
+
+    bot["updated_at"] = now_iso()
+    bot["last_action"] = "SETTINGS_UPDATED"
+
+    return {
+        "message": "Bot ayarları güncellendi",
+        "bot": bot,
+        "note": (
+            "Açık TESTNET spot emrinde kaldıraç uygulanmaz. "
+            "Yeni tutar sonraki re-entry işleminde kullanılır."
+        ),
+    }
 
 def run_bot_cycle():
     refresh_bot_prices()
@@ -219,7 +313,13 @@ def run_bot_cycle():
 
 def close_position(bot, reason):
     price = find_price(bot["symbol"]) or bot["current_price"] or bot["entry_price"]
-    order_result = execute_trade(bot["symbol"], "SELL", price, bot["quantity"])
+    order_result = execute_trade(
+        bot["symbol"], "SELL", price, bot["quantity"],
+        mode_override=bot.get("trading_mode"), source="bots", bot_id=bot["id"],
+        amount_usd=bot["amount_usd"], leverage=bot.get("leverage", 3),
+        tp_percent=bot["tp_percent"], sl_percent=bot["sl_percent"],
+        close=bot.get("trading_mode") == "LIVE", close_reason=reason,
+    )
 
     if order_result.get("error"):
         bot["last_action"] = f"{reason}_FAILED"
@@ -247,7 +347,20 @@ def reopen_position(bot):
         bot["last_action"] = "MAX_DAILY_TRADES_REACHED"
         return {"error": "Günlük işlem limiti doldu"}
 
-    selected_symbol = select_best_symbol(bot["symbol"], bot["auto_select"], bot["strategy"])
+    selected_symbol = select_best_symbol(
+        bot["symbol"],
+        bot["auto_select"],
+        bot["strategy"],
+    )
+
+    if not selected_symbol:
+        bot["last_action"] = "WAITING_ELITE_SIGNAL"
+        set_next_interval(bot)
+        return {
+            "message": "Yeni doğrulanmış sinyal bekleniyor",
+            "waiting_for_signal": True,
+        }
+
     price = find_price(selected_symbol)
 
     if price <= 0:
@@ -255,14 +368,35 @@ def reopen_position(bot):
         return {"error": "Yeni pozisyon için fiyat bulunamadı"}
 
     quantity = bot["amount_usd"] / price
-    order_result = execute_trade(selected_symbol, "BUY", price, quantity)
+    order_result = execute_trade(
+        selected_symbol, "BUY", price, quantity,
+        mode_override=bot.get("trading_mode"), source="bots", bot_id=bot["id"],
+        amount_usd=bot["amount_usd"], leverage=bot.get("leverage", 3),
+        tp_percent=bot["tp_percent"], sl_percent=bot["sl_percent"],
+    )
 
     if order_result.get("error"):
         bot["last_action"] = "REENTRY_FAILED_ORDER"
         bot["last_order_response"] = order_result
         return order_result
 
+    signal_analysis = elite_coin_engine.analyze(
+        selected_symbol,
+        bot["strategy"],
+    )
+    elite_coin_engine.mark_used(selected_symbol)
+
     bot["symbol"] = selected_symbol
+    bot["signal_score"] = signal_analysis.get("score", 0)
+    bot["signal_direction"] = signal_analysis.get(
+        "direction",
+        "WAIT",
+    )
+    bot["signal_reasons"] = signal_analysis.get("reasons", [])
+    bot["signal_indicators"] = signal_analysis.get(
+        "indicators",
+        {},
+    )
     bot["entry_price"] = round(price, 8)
     bot["current_price"] = round(price, 8)
     bot["quantity"] = round(quantity, 8)
@@ -285,6 +419,8 @@ def reopen_position(bot):
 
 
 def add_dca_order(bot):
+    if bot.get("trading_mode") == "LIVE":
+        return {"error": "DCA ek emirleri ilk canlı sürümde güvenlik nedeniyle kapalı"}
     price = find_price(bot["symbol"])
 
     if price <= 0:
@@ -378,35 +514,33 @@ def set_next_interval(bot):
 
 def select_best_symbol(symbol, auto_select, strategy):
     if not auto_select and symbol != "AUTO":
-        return symbol.upper()
-
-    scan_all_market()
-    best_items = get_scanner_results(200)["items"]
+        normalized_contract = normalize_contract(symbol)
+        if not is_safe_coin(normalized_contract):
+            return None
+        normalized = normalized_contract.replace("_", "")
+        if normalized not in elite_coin_engine.symbols:
+            return None
+        analysis = elite_coin_engine.analyze(normalized, strategy)
+        return (
+            normalized
+            if analysis.get("direction") != "WAIT"
+            else None
+        )
 
     active_symbols = {
         bot["symbol"]
         for bot in bot_state["bots"]
-        if bot.get("status") == "RUNNING" and bot.get("position_status") == "OPEN"
+        if bot.get("status") == "RUNNING"
+        and bot.get("position_status") == "OPEN"
     }
-
-    candidates = [
-        item
-        for item in best_items
-        if item.get("symbol") not in active_symbols and can_reenter(strategy, item, symbol)
-    ]
-
-    if candidates:
-        return candidates[0]["symbol"]
-
-    fallback = [item for item in best_items if item.get("symbol") not in active_symbols]
-
-    if fallback:
-        return fallback[0]["symbol"]
-
-    if best_items:
-        return best_items[0]["symbol"]
-
-    return "BTCUSDT"
+    opportunity = elite_coin_engine.select(
+        strategy=strategy,
+        active_symbols=active_symbols,
+        previous_symbol=(
+            None if symbol == "AUTO" else symbol
+        ),
+    )
+    return opportunity.get("symbol") if opportunity else None
 
 
 def find_price(symbol):

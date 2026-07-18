@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import not_found
-from app.core.security import get_current_user
+from app.api.auth import get_current_user
 from app.database.database import get_db
 from app.models.portfolio import PortfolioAsset
 from app.repositories.user_repository import get_user_by_username

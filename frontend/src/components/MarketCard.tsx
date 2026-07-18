@@ -1,32 +1,48 @@
+import { Activity, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { MarketItem } from "../types/market";
 
 export default function MarketCard({ item }: { item: MarketItem }) {
-  const positive = item.change_24h >= 0;
+  const positive = Number(item.change_24h || 0) >= 0;
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-[#070b1f] p-5 shadow-xl shadow-black/20">
-      <div className="flex items-center justify-between">
-        <div>
-          <h3 className="text-lg font-bold">{item.symbol}</h3>
-          <p className="text-sm text-slate-400">{item.name}</p>
+    <div className="market-v3-card">
+      <div className="market-v3-card-top">
+        <div className="market-v3-symbol">
+          <span>
+            <Activity size={17} />
+          </span>
+          <div>
+            <h3>{item.symbol}</h3>
+            <p>{item.name}</p>
+          </div>
         </div>
 
-        <span
-          className={`rounded-full px-3 py-1 text-sm ${
-            positive
-              ? "bg-green-500/10 text-green-400"
-              : "bg-red-500/10 text-red-400"
-          }`}
-        >
-          {item.change_24h}%
-        </span>
+        <div className={`market-v3-change ${positive ? "is-positive" : "is-negative"}`}>
+          {positive ? <ArrowUpRight size={15} /> : <ArrowDownRight size={15} />}
+          {Number(item.change_24h || 0).toFixed(2)}%
+        </div>
       </div>
 
-      <p className="mt-4 text-2xl font-bold">
-        ${Number(item.price).toLocaleString()}
-      </p>
+      <div className="market-v3-price">
+        ${formatPrice(Number(item.price || 0))}
+      </div>
 
-      <p className="mt-3 text-sm text-cyan-300">{item.signal}</p>
+      <div className="market-v3-footer">
+        <span>AI SIGNAL</span>
+        <strong>{item.signal || "WAIT"}</strong>
+      </div>
+
+      <div className="market-v3-glow" />
     </div>
   );
+}
+
+function formatPrice(value: number) {
+  if (!value) return "0";
+  if (Math.abs(value) < 0.01) return value.toFixed(8);
+  if (Math.abs(value) < 1) return value.toFixed(6);
+
+  return value.toLocaleString(undefined, {
+    maximumFractionDigits: 2,
+  });
 }

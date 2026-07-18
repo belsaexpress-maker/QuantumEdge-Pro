@@ -25,10 +25,19 @@ from app.api.paper import router as paper_router
 from app.api.bots import router as bots_router
 from app.api.quantum_pro_bots import router as quantum_pro_bots_router
 from app.api.trading import router as trading_router
+from app.api.profile import router as profile_router
+from app.api.auto_live import router as auto_live_router
 
+from app.strategy_lab.router import router as strategy_lab_router
+from app.strategy_lab.pine_router import router as pine_lab_router
 from app.ai.bot_auto_runner import start_bot_runner
 
-app = FastAPI(title=settings.PROJECT_NAME, version=settings.VERSION)
+
+app = FastAPI(
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+)
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -43,7 +52,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 Base.metadata.create_all(bind=engine)
+
 
 app.include_router(auth_router)
 app.include_router(market_router)
@@ -60,6 +71,16 @@ app.include_router(paper_router)
 app.include_router(bots_router)
 app.include_router(quantum_pro_bots_router)
 app.include_router(trading_router)
+app.include_router(profile_router)
+app.include_router(auto_live_router)
+
+app.include_router(pine_lab_router, prefix="/pine-bot-lab", tags=["Pine Bot Lab"])
+
+app.include_router(
+    strategy_lab_router,
+    prefix="/strategy-lab",
+    tags=["Strategy Lab"],
+)
 
 
 @app.on_event("startup")
@@ -73,15 +94,19 @@ def home():
         "name": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "status": "ONLINE",
-        "auth": "DEV_MODE",
+        "auth": "ACTIVE",
         "cors": "ACTIVE",
         "market": "ACTIVE",
         "bots": "ACTIVE",
         "quantum_pro_bots": "ACTIVE",
+        "strategy_lab": "ACTIVE",
         "testnet": "ACTIVE",
     }
 
 
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "strategy_lab": "active",
+    }

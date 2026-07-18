@@ -17,6 +17,11 @@ class StartQuantumProRequest(BaseModel):
     target_percent: float = 15
     max_loss_percent: float = 3
     compound: bool = True
+    execution_mode: str = "PAPER"
+    leverage: int = 3
+    symbol: str = "AUTO"
+    tp_percent: float | None = None
+    sl_percent: float | None = None
 
 
 @router.get("/")
@@ -32,6 +37,11 @@ def start(payload: StartQuantumProRequest):
         target_percent=payload.target_percent,
         max_loss_percent=payload.max_loss_percent,
         compound=payload.compound,
+        execution_mode=payload.execution_mode,
+        leverage=payload.leverage,
+        symbol=payload.symbol,
+        tp_percent=payload.tp_percent,
+        sl_percent=payload.sl_percent,
     )
 
 

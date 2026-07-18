@@ -20,3 +20,30 @@ export async function runBotCycle() {
   const response = await api.post("/bots/cycle");
   return response.data;
 }
+export async function getAutoLiveStatus() {
+  const response = await api.get("/auto-live/status");
+  return response.data;
+}
+export async function syncAutoLive() {
+  const response = await api.post("/auto-live/sync");
+  return response.data;
+}
+
+export async function updateBotSettings(
+  botInstanceId: number,
+  payload: {
+    amount_usd?: number;
+    tp_percent?: number;
+    sl_percent?: number;
+    leverage?: number;
+    auto_reentry?: boolean;
+  }
+) {
+  const response = await api.patch(`/bots/settings/${botInstanceId}`, payload);
+  return response.data;
+}
+
+export async function getBotExchangeStatus() {
+  const response = await api.get("/bots/exchange-status");
+  return response.data;
+}

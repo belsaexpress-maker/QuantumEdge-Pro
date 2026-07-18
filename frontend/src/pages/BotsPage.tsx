@@ -8,13 +8,28 @@ import {
   Square,
 } from "lucide-react";
 
-import { getBots, runBotCycle, startBot, stopBot } from "../services/botService";
+import {
+  getBotExchangeStatus,
+  getBots,
+  runBotCycle,
+  startBot,
+  stopBot,
+  updateBotSettings,
+} from "../services/botService";
 import type { BotOrder, BotTemplate, RunningBot } from "../types/bots";
+import TradingViewWidget from "../components/TradingViewWidget";
 
 export default function BotsPage() {
   const [mode, setMode] = useState("PAPER");
   const [templates, setTemplates] = useState<BotTemplate[]>([]);
   const [running, setRunning] = useState<RunningBot[]>([]);
+  const [elitePool, setElitePool] = useState<{
+    symbols: string[];
+    count: number;
+    timeframe: string;
+    minimum_score: number;
+    cooldown_seconds: number;
+  } | null>(null);
   const [selectedBot, setSelectedBot] = useState("quantum_ai");
 
   const [symbol, setSymbol] = useState("AUTO");
@@ -24,6 +39,10 @@ export default function BotsPage() {
   const [maxTrades, setMaxTrades] = useState("100");
   const [tpPercent, setTpPercent] = useState("0.25");
   const [slPercent, setSlPercent] = useState("0.7");
+  const [executionMode, setExecutionMode] = useState<"PAPER" | "TESTNET" | "LIVE">("PAPER");
+  const [marketType, setMarketType] = useState<"SPOT" | "FUTURES">("SPOT");
+  const [leverage, setLeverage] = useState("3");
+  const [exchangeStatus, setExchangeStatus] = useState<any>(null);
   const [autoSelect, setAutoSelect] = useState(true);
   const [autoReentry, setAutoReentry] = useState(true);
   const [message, setMessage] = useState("");
@@ -61,6 +80,14 @@ export default function BotsPage() {
     setMode(data.mode || "PAPER");
     setTemplates(data.templates);
     setRunning(data.running);
+    setElitePool(data.elite_pool || null);
+
+    try {
+      const status = await getBotExchangeStatus();
+      setExchangeStatus(status);
+    } catch {
+      setExchangeStatus(null);
+    }
   }
 
   async function handleStart(botId?: string) {
@@ -78,6 +105,9 @@ export default function BotsPage() {
       max_daily_trades: Number(maxTrades),
       tp_percent: Number(tpPercent),
       sl_percent: Number(slPercent),
+      execution_mode: executionMode,
+      leverage: Number(leverage),
+      market_type: marketType,
     });
 
     if (result.error) {
@@ -125,13 +155,14 @@ export default function BotsPage() {
         <div>
           <h2 className="text-2xl font-bold">Quantum AI Bots Pro</h2>
           <p className="mt-1 text-slate-400">
-            Grid, DCA, scalping, momentum ve AI botları için TESTNET/PAPER işlem merkezi.
+            Binance Safe 60 ve Gate.io ortak yüksek likiditeli coin havuzunda, TradingView tarzı çoklu gösterge doğrulamasıyla çalışan 7 strateji botu.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           <Badge label={`Mode: ${mode}`} />
           <Badge label={`Next Scan: ${seconds}s`} />
+          <Badge label={`Gate: ${exchangeStatus?.spot_testnet_ready ? "TESTNET READY" : exchangeStatus?.mode || "UNKNOWN"}`} />
 
           <button
             onClick={handleCycle}
@@ -142,6 +173,32 @@ export default function BotsPage() {
           </button>
         </div>
       </div>
+
+      {elitePool && (
+        <section className="rounded-3xl border border-cyan-400/20 bg-[#070b1f] p-5">
+          <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+            <div>
+              <h3 className="text-lg font-bold text-cyan-200">
+                Binance Safe 60 Coin Pool
+              </h3>
+              <p className="mt-1 text-sm text-slate-400">
+                {elitePool.timeframe} mum · Minimum sinyal skoru {elitePool.minimum_score} ·
+                Coin bekleme {elitePool.cooldown_seconds}s
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {elitePool.symbols.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-slate-200"
+                >
+                  {item.replace("USDT", "/USDT")}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-5">
         <Metric label="Running Bots" value={runningCount} />
@@ -253,7 +310,33 @@ export default function BotsPage() {
               />
             </label>
 
+            <label className="block rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
+              <span className="mb-2 block text-slate-400">Execution Mode</span>
+              <select
+                className="w-full rounded-lg border border-white/10 bg-[#050816] px-3 py-2"
+                value={executionMode}
+                onChange={(e) => setExecutionMode(e.target.value as "PAPER" | "TESTNET" | "LIVE")}
+              >
+                <option value="PAPER">PAPER</option>
+                <option value="TESTNET">GATE.IO TESTNET</option>
+                <option value="LIVE" disabled>LIVE (Güvenlik için kapalı)</option>
+              </select>
+            </label>
+
+            <label className="block rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
+              <span className="mb-2 block text-slate-400">Market Type</span>
+              <select
+                className="w-full rounded-lg border border-white/10 bg-[#050816] px-3 py-2"
+                value={marketType}
+                onChange={(e) => setMarketType(e.target.value as "SPOT" | "FUTURES")}
+              >
+                <option value="SPOT">SPOT</option>
+                <option value="FUTURES" disabled>FUTURES (Adapter bağlı değil)</option>
+              </select>
+            </label>
+
             <Input label="Order Amount USD" value={amount} onChange={setAmount} />
+            <Input label="Leverage" value={leverage} onChange={setLeverage} />
             <Input label="Daily Target USD" value={target} onChange={setTarget} />
             <Input label="Daily Loss Limit USD" value={lossLimit} onChange={setLossLimit} />
             <Input label="Max Daily Trades" value={maxTrades} onChange={setMaxTrades} />
@@ -277,7 +360,7 @@ export default function BotsPage() {
         </div>
 
         <div className="space-y-6">
-          <LivePositions bots={running} mode={mode} onStop={handleStop} />
+          <LivePositions bots={running} mode={mode} onStop={handleStop} onRefresh={loadBots} />
           <OrderHistory orders={allOrders} />
           <LiveLog orders={allOrders.slice(0, 25)} />
         </div>
@@ -290,10 +373,12 @@ function LivePositions({
   bots,
   mode,
   onStop,
+  onRefresh,
 }: {
   bots: RunningBot[];
   mode: string;
   onStop: (id: number) => void;
+  onRefresh: () => Promise<void>;
 }) {
   return (
     <div className="rounded-3xl border border-white/10 bg-[#070b1f] p-6">
@@ -304,10 +389,66 @@ function LivePositions({
 
       <div className="space-y-3">
         {bots.map((bot) => {
-          const nextTp = bot.entry_price * (1 + bot.tp_percent / 100);
-          const nextSl = bot.entry_price * (1 - bot.sl_percent / 100);
-          const targetProgress = progress(bot.total_pnl, bot.daily_target_usd);
-          const tradeProgress = progress(bot.trade_count, bot.max_daily_trades);
+          const botData = bot as RunningBot & Record<string, any>;
+
+          const entryPrice = Number(
+            botData.entry_price ??
+              botData.avg_entry_price ??
+              botData.open_price ??
+              0
+          );
+
+          const currentPrice = Number(
+            botData.current_price ??
+              botData.last_price ??
+              botData.mark_price ??
+              0
+          );
+
+          const pnl = Number(
+            botData.total_pnl ??
+              botData.net_pnl ??
+              botData.unrealized_pnl ??
+              botData.live_pnl ??
+              0
+          );
+
+          const totalRoi = Number(
+            botData.total_roi ??
+              botData.roi_percent ??
+              botData.total_roi_percent ??
+              botData.return_percent ??
+              botData.pnl_percent ??
+              (botData.amount_usd
+                ? (pnl / Number(botData.amount_usd)) * 100
+                : 0)
+          );
+
+          const tradeCount = Number(
+            botData.trade_count ??
+              botData.total_trades ??
+              botData.trades_count ??
+              0
+          );
+
+          const winRate = Number(
+            botData.win_rate ??
+              botData.win_rate_percent ??
+              botData.success_rate ??
+              0
+          );
+
+          const priceChange = Number(
+            botData.price_change_percent ??
+              (entryPrice > 0
+                ? ((currentPrice - entryPrice) / entryPrice) * 100
+                : 0)
+          );
+
+          const nextTp = entryPrice * (1 + bot.tp_percent / 100);
+          const nextSl = entryPrice * (1 - bot.sl_percent / 100);
+          const targetProgress = progress(pnl, bot.daily_target_usd);
+          const tradeProgress = progress(tradeCount, bot.max_daily_trades);
           const intervalLeft = secondsLeft(bot.next_allowed_trade_at);
 
           return (
@@ -320,9 +461,6 @@ function LivePositions({
                   <p className="text-sm text-slate-400">
                     {bot.symbol} • {bot.strategy} • {bot.trading_mode || mode}
                   </p>
-                  <p className="text-xs text-slate-500">
-                    Entry: ${formatNumber(bot.entry_price)} • Current: ${formatNumber(bot.current_price)}
-                  </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -333,22 +471,47 @@ function LivePositions({
                     className="flex items-center gap-2 rounded-xl bg-red-500/20 px-4 py-2 text-sm font-bold text-red-300 hover:bg-red-500/30"
                   >
                     <Square size={15} />
-                    Stop
+                    Manuel Kapat
                   </button>
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-4">
-                <Small label="Qty" value={bot.quantity} />
-                <Small label="Price %" value={`${bot.price_change_percent ?? 0}%`} danger={(bot.price_change_percent ?? 0) < 0} />
-                <Small label="Open PnL" value={`$${bot.unrealized_pnl}`} danger={bot.unrealized_pnl < 0} />
-                <Small label="Total PnL" value={`$${bot.total_pnl}`} danger={bot.total_pnl < 0} />
+              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                <Small
+                  label="Sinyal Skoru"
+                  value={`${Number(bot.signal_score || 0).toFixed(0)}/100`}
+                />
+                <Small
+                  label="Zaman"
+                  value={bot.timeframe || "5m"}
+                />
+                <Small label="PnL" value={`$${formatSignedNumber(pnl)}`} danger={pnl < 0} />
+                <Small label="Toplam ROI" value={`${formatSignedNumber(totalRoi)}%`} danger={totalRoi < 0} />
+                <Small label="İşlem" value={tradeCount} />
+                <Small label="Win" value={`${winRate.toFixed(1)}%`} danger={winRate > 0 && winRate < 50} />
+
+                <Small label="Giriş Fiyatı" value={`$${formatNumber(entryPrice)}`} />
+                <Small label="Güncel Fiyat" value={`$${formatNumber(currentPrice)}`} />
+                <Small label="Değişim" value={`${formatSignedNumber(priceChange)}%`} danger={priceChange < 0} />
+                <Small label="Miktar" value={bot.quantity} />
+
+                <Small label="TP" value={`${bot.tp_percent}%`} />
+                <Small label="SL" value={`${bot.sl_percent}%`} danger />
+                <Small label="Son Aksiyon" value={bot.last_action || "-"} />
+                <Small label="Durum" value={bot.position_status || "-"} />
+
                 <Small label="Next TP" value={`$${formatNumber(nextTp)}`} />
                 <Small label="Next SL" value={`$${formatNumber(nextSl)}`} danger />
                 <Small label="Next Trade" value={`${intervalLeft}s`} />
-                <Small label="Last Action" value={bot.last_action} />
                 <Small label="DCA" value={`${bot.dca_count ?? 0}/${bot.max_dca_orders ?? 0}`} />
                 <Small label="Grid" value={`${bot.grid_completed ?? 0}/${bot.grid_levels?.length ?? 0}`} />
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-4 2xl:grid-cols-[1.35fr_0.65fr]">
+                <div className="h-[360px] overflow-hidden rounded-2xl border border-white/10 bg-[#050816] p-2">
+                  <TradingViewWidget symbol={bot.symbol || "BTCUSDT"} />
+                </div>
+                <RunningBotSettings bot={bot} onRefresh={onRefresh} />
               </div>
 
               {bot.strategy === "GRID" && bot.grid_levels && bot.grid_levels.length > 0 && (
@@ -386,6 +549,112 @@ function LivePositions({
         )}
       </div>
     </div>
+  );
+}
+
+
+function RunningBotSettings({
+  bot,
+  onRefresh,
+}: {
+  bot: RunningBot;
+  onRefresh: () => Promise<void>;
+}) {
+  const [amount, setAmount] = useState(String(bot.amount_usd || 0));
+  const [tp, setTp] = useState(String(bot.tp_percent || 0));
+  const [sl, setSl] = useState(String(bot.sl_percent || 0));
+  const [leverage, setLeverage] = useState(String(bot.leverage || 1));
+  const [autoReentry, setAutoReentry] = useState(Boolean(bot.auto_reentry));
+  const [saving, setSaving] = useState(false);
+  const [note, setNote] = useState("");
+
+  async function save() {
+    setSaving(true);
+    setNote("");
+    try {
+      const result = await updateBotSettings(bot.id, {
+        amount_usd: Number(amount),
+        tp_percent: Number(tp),
+        sl_percent: Number(sl),
+        leverage: Number(leverage),
+        auto_reentry: autoReentry,
+      });
+      setNote(result.error || result.message || "Ayarlar kaydedildi");
+      await onRefresh();
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const notional = Number(amount || 0) * Number(leverage || 1);
+
+  return (
+    <div className="rounded-2xl border border-white/10 bg-[#050816] p-4">
+      <h4 className="font-bold">Canlı Bot Ayarları</h4>
+      <p className="mt-1 text-xs text-slate-500">
+        {bot.market_type || "SPOT"} • {bot.trading_mode || "PAPER"}
+      </p>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <CompactInput label="İşlem USD" value={amount} onChange={setAmount} />
+        <CompactInput label="Kaldıraç" value={leverage} onChange={setLeverage} />
+        <CompactInput label="TP %" value={tp} onChange={setTp} />
+        <CompactInput label="SL %" value={sl} onChange={setSl} />
+      </div>
+
+      <div className="mt-3 rounded-xl border border-white/10 bg-white/5 p-3 text-sm">
+        <div className="flex justify-between text-slate-400">
+          <span>Tahmini Pozisyon</span>
+          <strong className="text-cyan-300">${notional.toFixed(2)}</strong>
+        </div>
+        <label className="mt-3 flex items-center justify-between">
+          <span>Auto Re-entry</span>
+          <input
+            type="checkbox"
+            checked={autoReentry}
+            onChange={(e) => setAutoReentry(e.target.checked)}
+          />
+        </label>
+      </div>
+
+      <button
+        onClick={save}
+        disabled={saving}
+        className="mt-3 w-full rounded-xl bg-cyan-500 py-2 font-bold text-black disabled:opacity-50"
+      >
+        {saving ? "Kaydediliyor..." : "Ayarları Güncelle"}
+      </button>
+
+      {note && <p className="mt-2 text-xs text-slate-400">{note}</p>}
+      {bot.trading_mode === "TESTNET" && (
+        <p className="mt-2 text-xs text-yellow-300">
+          Gate TESTNET bu sürümde spot emir gönderir; kaldıraç spot emirde uygulanmaz.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function CompactInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <label className="text-xs text-slate-400">
+      {label}
+      <input
+        type="number"
+        step="0.01"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-1 w-full rounded-lg border border-white/10 bg-white/5 px-2 py-2 text-sm text-white"
+      />
+    </label>
   );
 }
 
@@ -565,6 +834,12 @@ function formatDate(value: string) {
     minute: "2-digit",
     second: "2-digit",
   });
+}
+
+function formatSignedNumber(value: number) {
+  if (!Number.isFinite(value)) return "0.00";
+  const sign = value > 0 ? "+" : "";
+  return `${sign}${value.toFixed(2)}`;
 }
 
 function formatNumber(value: number) {

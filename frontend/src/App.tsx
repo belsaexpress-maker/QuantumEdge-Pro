@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import BrandHeader from "./components/BrandHeader";
+import ThemeSwitcher from "./components/ThemeSwitcher";
 import MarketTicker from "./components/MarketTicker";
 
 import MarketCard from "./components/MarketCard";
@@ -26,6 +27,10 @@ import PaperTradingPage from "./pages/PaperTradingPage";
 import PortfolioPage from "./pages/PortfolioPage";
 import QuantumProBotsPage from "./pages/QuantumProBotsPage";
 import TradingConsolePage from "./pages/TradingConsolePage";
+import StrategyLabPage from "./pages/StrategyLabPage";
+import PineBotLabPage from "./pages/PineBotLabPage";
+import SettingsPage from "./pages/SettingsPage";
+import ProfilePage from "./pages/ProfilePage";
 
 import { getLatestNews, getMarketOverview } from "./services/marketService";
 import { getToken, getUser, logout } from "./services/authService";
@@ -83,7 +88,16 @@ function App() {
   const commodities = market?.commodities || [];
 
   return (
-    <div className="min-h-screen w-full bg-[#050816] text-white">
+    <div className="quantum-app min-h-screen w-full">
+      <div className="global-theme-switcher" aria-label="Tema seçici">
+        <ThemeSwitcher />
+      </div>
+      <div className="quantum-ambient-layer" aria-hidden="true">
+        <span className="quantum-orb quantum-orb-one" />
+        <span className="quantum-orb quantum-orb-two" />
+        <span className="quantum-orb quantum-orb-three" />
+        <span className="quantum-noise" />
+      </div>
       <div className="quantum-page-bg flex min-h-screen w-full">
         <Sidebar
           currentPage={currentPage}
@@ -93,8 +107,9 @@ function App() {
           isLoggedIn={isLoggedIn}
         />
 
-        <main className="min-w-0 flex-1 overflow-x-hidden p-6">
+        <main className="quantum-main-shell min-w-0 flex-1 overflow-x-hidden p-6">
           <div className="mx-auto max-w-[1800px]">
+
             <BrandHeader
               onRefresh={loadData}
               user={user}
@@ -103,6 +118,7 @@ function App() {
 
             <MarketTicker market={market} />
 
+            <div key={currentPage} className="quantum-page-transition">
             {currentPage === "login" && (
               <LoginPage onLogin={handleLoginSuccess} />
             )}
@@ -197,8 +213,13 @@ function App() {
             {currentPage === "trading" && <TradingConsolePage />}
             {currentPage === "bots" && <BotsPage />}
             {currentPage === "quantum_pro" && <QuantumProBotsPage />}
+            {currentPage === "strategy_lab" && <StrategyLabPage />}
+            {currentPage === "pine_bot_lab" && <PineBotLabPage />}
             {currentPage === "news" && <NewsPage />}
             {currentPage === "alerts" && <AlertsPage />}
+            {currentPage === "settings" && <SettingsPage />}
+            {currentPage === "profile" && <ProfilePage />}
+            </div>
           </div>
         </main>
       </div>

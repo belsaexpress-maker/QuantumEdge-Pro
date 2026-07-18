@@ -23,12 +23,15 @@ def list_quantum_pro_bots():
     return {"mode": get_trading_mode(), "templates": PRO_BOTS, "running": pro_state["bots"]}
 
 
-def start_quantum_pro_bot(bot_id, balance=30, target_percent=15, max_loss_percent=3, compound=True):
+def start_quantum_pro_bot(bot_id, balance=30, target_percent=15, max_loss_percent=3, compound=True, execution_mode="PAPER", leverage=3, symbol="AUTO", tp_percent=None, sl_percent=None):
     template = next((b for b in PRO_BOTS if b["id"] == bot_id), None)
     if not template:
         return {"error": "QuantumEdge Pro bot bulunamadı"}
 
     setup = select_setup(template)
+    requested_symbol = str(symbol or "AUTO").upper().replace("/", "").replace("_", "")
+    if setup and requested_symbol != "AUTO":
+        setup["symbol"] = requested_symbol
     if not setup:
         return {"error": "Opportunity Engine uygun fırsat bulamadı"}
 
@@ -39,7 +42,15 @@ def start_quantum_pro_bot(bot_id, balance=30, target_percent=15, max_loss_percen
     trade_amount = calculate_trade_amount(balance, setup["opportunity_score"])
     quantity = trade_amount / price
 
-    order = execute_trade(setup["symbol"], "BUY", price, quantity)
+    execution_mode = str(execution_mode).upper()
+    if execution_mode == "LIVE" and template["market"] != "FUTURES":
+        return {"error": "Canlı mod yalnızca Quantum Pro FUTURES botlarında desteklenir"}
+    order = execute_trade(
+        setup["symbol"], "BUY", price, quantity,
+        mode_override=execution_mode, source="quantum_pro", bot_id=f"{bot_id}-{len(pro_state['bots']) + 1}",
+        amount_usd=trade_amount, leverage=leverage,
+        tp_percent=float(tp_percent if tp_percent is not None else template["tp"]), sl_percent=float(sl_percent if sl_percent is not None else template["sl"]),
+    )
     if order.get("error"):
         return order
 
@@ -63,13 +74,13 @@ def start_quantum_pro_bot(bot_id, balance=30, target_percent=15, max_loss_percen
         "target_percent": target_percent,
         "max_loss_percent": max_loss_percent,
         "compound": compound,
-        "entry_price": round(price, 8),
-        "current_price": round(price, 8),
+        "entry_price": round(float(order.get("entry_price", price)), 8),
+        "current_price": round(float(order.get("entry_price", price)), 8),
         "highest_price": round(price, 8),
-        "quantity": round(quantity, 8),
+        "quantity": round(float(order.get("quantity", quantity)), 8),
         "trade_amount": round(trade_amount, 2),
-        "tp_percent": template["tp"],
-        "sl_percent": template["sl"],
+        "tp_percent": float(tp_percent if tp_percent is not None else template["tp"]),
+        "sl_percent": float(sl_percent if sl_percent is not None else template["sl"]),
         "trailing_stop_percent": 0.45,
         "trend_hold_mode": trend_hold["enabled"],
         "trend_hold_reason": trend_hold["reason"],
@@ -90,6 +101,8 @@ def start_quantum_pro_bot(bot_id, balance=30, target_percent=15, max_loss_percen
         "created_at": now(),
         "updated_at": now(),
         "last_order_response": order,
+        "trading_mode": execution_mode,
+        "leverage": int(leverage),
     }
 
     pro_state["bots"].append(bot)
@@ -188,7 +201,13 @@ def run_quantum_pro_cycle():
 
 def close_position(bot, reason):
     price = get_price(bot["symbol"]) or bot["current_price"]
-    order = execute_trade(bot["symbol"], "SELL", price, bot["quantity"])
+    order = execute_trade(
+        bot["symbol"], "SELL", price, bot["quantity"],
+        mode_override=bot.get("trading_mode"), source="quantum_pro", bot_id=bot["id"],
+        amount_usd=bot["trade_amount"], leverage=bot.get("leverage", 3),
+        tp_percent=bot["tp_percent"], sl_percent=bot["sl_percent"],
+        close=bot.get("trading_mode") == "LIVE", close_reason=reason,
+    )
 
     if order.get("error"):
         bot["last_action"] = f"{reason}_FAILED"
@@ -215,6 +234,9 @@ def close_position(bot, reason):
 def reopen_position(bot):
     template = next((b for b in PRO_BOTS if b["id"] == bot["bot_id"]), None)
     setup = select_setup(template)
+    requested_symbol = str(symbol or "AUTO").upper().replace("/", "").replace("_", "")
+    if setup and requested_symbol != "AUTO":
+        setup["symbol"] = requested_symbol
 
     if not setup:
         bot["last_action"] = "NO_OPPORTUNITY_SETUP"
@@ -228,7 +250,12 @@ def reopen_position(bot):
     amount = calculate_trade_amount(balance, setup["opportunity_score"])
     quantity = amount / price
 
-    order = execute_trade(setup["symbol"], "BUY", price, quantity)
+    order = execute_trade(
+        setup["symbol"], "BUY", price, quantity,
+        mode_override=bot.get("trading_mode"), source="quantum_pro", bot_id=bot["id"],
+        amount_usd=amount, leverage=bot.get("leverage", 3),
+        tp_percent=bot["tp_percent"], sl_percent=bot["sl_percent"],
+    )
     if order.get("error"):
         bot["last_action"] = "REENTRY_FAILED"
         bot["last_order_response"] = order

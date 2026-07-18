@@ -1,4 +1,4 @@
-export default function TradingPanel() {
+export default function TradingPanel({ symbol: _symbol }: { symbol?: string }) {
   return (
     <div className="rounded-3xl border border-white/10 bg-[#070b1f]/90 p-5 shadow-2xl shadow-black/30">
       <h3 className="mb-4 text-xl font-bold">Quick Trade</h3>

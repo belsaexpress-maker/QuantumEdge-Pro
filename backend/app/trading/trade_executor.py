@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 from app.ai.paper_trading_engine import create_paper_order
 from app.trading.gateio_client import create_spot_order, get_spot_accounts
+from app.services.auto_live_bot_executor import auto_live_bot_executor
+from app.core.safe_coin_universe import is_safe_coin, normalize_contract
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -31,8 +33,36 @@ def get_trading_status():
     }
 
 
-def execute_trade(symbol: str, side: str, price: float, quantity: float):
-    mode = get_trading_mode()
+def execute_trade(
+    symbol: str,
+    side: str,
+    price: float,
+    quantity: float,
+    *,
+    mode_override: str | None = None,
+    source: str = "manual",
+    bot_id: str | int = "manual",
+    amount_usd: float | None = None,
+    leverage: int = 1,
+    tp_percent: float | None = None,
+    sl_percent: float | None = None,
+    close: bool = False,
+    close_reason: str = "BOT_CLOSE",
+):
+    mode = (mode_override or get_trading_mode()).upper()
+    normalized_symbol = normalize_contract(symbol)
+
+    if not close and not is_safe_coin(normalized_symbol):
+        return {
+            "error": (
+                f"UNSAFE_COIN_BLOCKED: {normalized_symbol} strict güvenli "
+                "coin havuzunda değil."
+            ),
+            "mode": mode,
+            "symbol": normalized_symbol,
+        }
+
+    symbol = normalized_symbol
 
     if mode == "PAPER":
         return create_paper_order(
@@ -49,7 +79,6 @@ def execute_trade(symbol: str, side: str, price: float, quantity: float):
             amount=str(quantity),
             price=str(price),
         )
-
         return {
             "message": "Gate.io TESTNET order request sent",
             "mode": "TESTNET",
@@ -61,10 +90,39 @@ def execute_trade(symbol: str, side: str, price: float, quantity: float):
         }
 
     if mode == "LIVE":
-        return {
-            "error": "LIVE işlem kapalı. Güvenlik onayı olmadan açılmayacak.",
-            "mode": "LIVE",
-        }
+        try:
+            if close:
+                return auto_live_bot_executor.close_position(
+                    source=source,
+                    bot_id=bot_id,
+                    contract=symbol,
+                    reason=close_reason,
+                )
+
+            if amount_usd is None or tp_percent is None or sl_percent is None:
+                return {
+                    "error": (
+                        "LIVE bot emri amount_usd, leverage, "
+                        "tp_percent ve sl_percent gerektirir."
+                    ),
+                    "mode": "LIVE",
+                }
+
+            return auto_live_bot_executor.open_position(
+                source=source,
+                bot_id=bot_id,
+                symbol=symbol,
+                side=side,
+                margin_usd=float(amount_usd),
+                leverage=int(leverage),
+                take_profit_percent=float(tp_percent),
+                stop_loss_percent=float(sl_percent),
+            )
+        except Exception as exc:
+            return {
+                "error": f"{type(exc).__name__}: {exc}",
+                "mode": "LIVE",
+            }
 
     return {"error": "Geçersiz trading mode"}
 

@@ -1,0 +1,920 @@
+{
+  "mode": "BINANCE_SAFE_60_GATE_INTERSECTION",
+  "generated_at": 1784049344.2967496,
+  "source": "live",
+  "requested_size": 60,
+  "count": 60,
+  "symbols": [
+    "BTC_USDT",
+    "ETH_USDT",
+    "SOL_USDT",
+    "XRP_USDT",
+    "BNB_USDT",
+    "ADA_USDT",
+    "ZEC_USDT",
+    "LINK_USDT",
+    "BCH_USDT",
+    "NEAR_USDT",
+    "TRX_USDT",
+    "AVAX_USDT",
+    "XLM_USDT",
+    "WLD_USDT",
+    "HYPE_USDT",
+    "SUI_USDT",
+    "UNI_USDT",
+    "TAO_USDT",
+    "AAVE_USDT",
+    "DEXE_USDT",
+    "FIL_USDT",
+    "ENA_USDT",
+    "PAXG_USDT",
+    "T_USDT",
+    "VELVET_USDT",
+    "ZBT_USDT",
+    "ALLO_USDT",
+    "LIT_USDT",
+    "KAITO_USDT",
+    "TRIA_USDT",
+    "LTC_USDT",
+    "DOT_USDT",
+    "ARB_USDT",
+    "ONDO_USDT",
+    "ATOM_USDT",
+    "CRV_USDT",
+    "HBAR_USDT",
+    "TIA_USDT",
+    "INJ_USDT",
+    "ETC_USDT",
+    "JTO_USDT",
+    "XMR_USDT",
+    "FET_USDT",
+    "DASH_USDT",
+    "APT_USDT",
+    "ETHFI_USDT",
+    "LDO_USDT",
+    "OP_USDT",
+    "TLM_USDT",
+    "ICP_USDT",
+    "ID_USDT",
+    "RIF_USDT",
+    "SEI_USDT",
+    "GALA_USDT",
+    "LUMIA_USDT",
+    "VANRY_USDT",
+    "DOGE_USDT",
+    "PYTH_USDT",
+    "SKL_USDT",
+    "PENDLE_USDT"
+  ],
+  "ranked": [
+    {
+      "contract": "BTC_USDT",
+      "binance_symbol": "BTCUSDT",
+      "base_asset": "BTC",
+      "quote_volume_24h": 12142526646.81,
+      "price_change_percent_24h": 3.721,
+      "trade_count_24h": 3707397.0,
+      "listing_days": 2500.97,
+      "meme": false,
+      "subtypes": [
+        "POW"
+      ],
+      "score": 177.173
+    },
+    {
+      "contract": "ETH_USDT",
+      "binance_symbol": "ETHUSDT",
+      "base_asset": "ETH",
+      "quote_volume_24h": 10155123455.43,
+      "price_change_percent_24h": 5.319,
+      "trade_count_24h": 5882068.0,
+      "listing_days": 2421.4,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 174.3641
+    },
+    {
+      "contract": "SOL_USDT",
+      "binance_symbol": "SOLUSDT",
+      "base_asset": "SOL",
+      "quote_volume_24h": 1438644681.202,
+      "price_change_percent_24h": 2.216,
+      "trade_count_24h": 1387122.0,
+      "listing_days": 2129.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 161.4069
+    },
+    {
+      "contract": "XRP_USDT",
+      "binance_symbol": "XRPUSDT",
+      "base_asset": "XRP",
+      "quote_volume_24h": 477533454.4772,
+      "price_change_percent_24h": 3.052,
+      "trade_count_24h": 871267.0,
+      "listing_days": 2381.37,
+      "meme": false,
+      "subtypes": [
+        "PAYMENT"
+      ],
+      "score": 152.5867
+    },
+    {
+      "contract": "BNB_USDT",
+      "binance_symbol": "BNBUSDT",
+      "base_asset": "BNB",
+      "quote_volume_24h": 244804808.732,
+      "price_change_percent_24h": 2.497,
+      "trade_count_24h": 712649.0,
+      "listing_days": 2346.39,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 151.374
+    },
+    {
+      "contract": "ADA_USDT",
+      "binance_symbol": "ADAUSDT",
+      "base_asset": "ADA",
+      "quote_volume_24h": 157197333.5187,
+      "price_change_percent_24h": 3.795,
+      "trade_count_24h": 324657.0,
+      "listing_days": 2356.39,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 142.3442
+    },
+    {
+      "contract": "ZEC_USDT",
+      "binance_symbol": "ZECUSDT",
+      "base_asset": "ZEC",
+      "quote_volume_24h": 760343687.25,
+      "price_change_percent_24h": 7.588,
+      "trade_count_24h": 2691746.0,
+      "listing_days": 2351.39,
+      "meme": false,
+      "subtypes": [
+        "POW"
+      ],
+      "score": 139.3618
+    },
+    {
+      "contract": "LINK_USDT",
+      "binance_symbol": "LINKUSDT",
+      "base_asset": "LINK",
+      "quote_volume_24h": 95966069.389,
+      "price_change_percent_24h": 4.473,
+      "trade_count_24h": 316439.0,
+      "listing_days": 2370.39,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 139.2076
+    },
+    {
+      "contract": "BCH_USDT",
+      "binance_symbol": "BCHUSDT",
+      "base_asset": "BCH",
+      "quote_volume_24h": 68604821.25,
+      "price_change_percent_24h": 0.335,
+      "trade_count_24h": 492989.0,
+      "listing_days": 2399.35,
+      "meme": false,
+      "subtypes": [
+        "PAYMENT"
+      ],
+      "score": 139.1539
+    },
+    {
+      "contract": "NEAR_USDT",
+      "binance_symbol": "NEARUSDT",
+      "base_asset": "NEAR",
+      "quote_volume_24h": 187217952.598,
+      "price_change_percent_24h": 4.735,
+      "trade_count_24h": 450643.0,
+      "listing_days": 2098.39,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 138.7878
+    },
+    {
+      "contract": "TRX_USDT",
+      "binance_symbol": "TRXUSDT",
+      "base_asset": "TRX",
+      "quote_volume_24h": 50955390.85284,
+      "price_change_percent_24h": -0.285,
+      "trade_count_24h": 219510.0,
+      "listing_days": 2372.38,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 137.9412
+    },
+    {
+      "contract": "AVAX_USDT",
+      "binance_symbol": "AVAXUSDT",
+      "base_asset": "AVAX",
+      "quote_volume_24h": 74409406.347,
+      "price_change_percent_24h": 2.498,
+      "trade_count_24h": 387593.0,
+      "listing_days": 2120.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 136.6379
+    },
+    {
+      "contract": "XLM_USDT",
+      "binance_symbol": "XLMUSDT",
+      "base_asset": "XLM",
+      "quote_volume_24h": 53866541.5538,
+      "price_change_percent_24h": 1.17,
+      "trade_count_24h": 444277.0,
+      "listing_days": 2367.39,
+      "meme": false,
+      "subtypes": [
+        "LAYER-2"
+      ],
+      "score": 135.1351
+    },
+    {
+      "contract": "WLD_USDT",
+      "binance_symbol": "WLDUSDT",
+      "base_asset": "WLD",
+      "quote_volume_24h": 184237897.7958,
+      "price_change_percent_24h": 2.875,
+      "trade_count_24h": 742971.0,
+      "listing_days": 1086.22,
+      "meme": false,
+      "subtypes": [
+        "AI"
+      ],
+      "score": 134.6265
+    },
+    {
+      "contract": "HYPE_USDT",
+      "binance_symbol": "HYPEUSDT",
+      "base_asset": "HYPE",
+      "quote_volume_24h": 477464036.13839,
+      "price_change_percent_24h": 1.68,
+      "trade_count_24h": 1271730.0,
+      "listing_days": 410.28,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 133.5708
+    },
+    {
+      "contract": "SUI_USDT",
+      "binance_symbol": "SUIUSDT",
+      "base_asset": "SUI",
+      "quote_volume_24h": 125503176.7368,
+      "price_change_percent_24h": 4.001,
+      "trade_count_24h": 509744.0,
+      "listing_days": 1168.72,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 131.3978
+    },
+    {
+      "contract": "UNI_USDT",
+      "binance_symbol": "UNIUSDT",
+      "base_asset": "UNI",
+      "quote_volume_24h": 93643681.568,
+      "price_change_percent_24h": 2.289,
+      "trade_count_24h": 437378.0,
+      "listing_days": 2125.43,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 131.1083
+    },
+    {
+      "contract": "TAO_USDT",
+      "binance_symbol": "TAOUSDT",
+      "base_asset": "TAO",
+      "quote_volume_24h": 101294194.58,
+      "price_change_percent_24h": -1.165,
+      "trade_count_24h": 774213.0,
+      "listing_days": 824.12,
+      "meme": false,
+      "subtypes": [
+        "AI"
+      ],
+      "score": 130.0696
+    },
+    {
+      "contract": "AAVE_USDT",
+      "binance_symbol": "AAVEUSDT",
+      "base_asset": "AAVE",
+      "quote_volume_24h": 86608351.378,
+      "price_change_percent_24h": 5.251,
+      "trade_count_24h": 524605.0,
+      "listing_days": 2097.43,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 128.4896
+    },
+    {
+      "contract": "DEXE_USDT",
+      "binance_symbol": "DEXEUSDT",
+      "base_asset": "DEXE",
+      "quote_volume_24h": 142414098.95417,
+      "price_change_percent_24h": 3.444,
+      "trade_count_24h": 1955847.0,
+      "listing_days": 567.24,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 127.9728
+    },
+    {
+      "contract": "FIL_USDT",
+      "binance_symbol": "FILUSDT",
+      "base_asset": "FIL",
+      "quote_volume_24h": 54953434.794017,
+      "price_change_percent_24h": 3.121,
+      "trade_count_24h": 323675.0,
+      "listing_days": 2097.47,
+      "meme": false,
+      "subtypes": [
+        "STORAGE"
+      ],
+      "score": 127.4034
+    },
+    {
+      "contract": "ENA_USDT",
+      "binance_symbol": "ENAUSDT",
+      "base_asset": "ENA",
+      "quote_volume_24h": 94628124.1302,
+      "price_change_percent_24h": 5.994,
+      "trade_count_24h": 606465.0,
+      "listing_days": 833.2,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 125.7404
+    },
+    {
+      "contract": "PAXG_USDT",
+      "binance_symbol": "PAXGUSDT",
+      "base_asset": "PAXG",
+      "quote_volume_24h": 100141494.6679,
+      "price_change_percent_24h": 1.281,
+      "trade_count_24h": 205615.0,
+      "listing_days": 474.28,
+      "meme": false,
+      "subtypes": [
+        "RWA"
+      ],
+      "score": 124.8785
+    },
+    {
+      "contract": "T_USDT",
+      "binance_symbol": "TUSDT",
+      "base_asset": "T",
+      "quote_volume_24h": 67024593.207829,
+      "price_change_percent_24h": -9.091,
+      "trade_count_24h": 783132.0,
+      "listing_days": 1260.43,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 124.4297
+    },
+    {
+      "contract": "VELVET_USDT",
+      "binance_symbol": "VELVETUSDT",
+      "base_asset": "VELVET",
+      "quote_volume_24h": 131149630.69895,
+      "price_change_percent_24h": -6.129,
+      "trade_count_24h": 2338302.0,
+      "listing_days": 364.33,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 123.296
+    },
+    {
+      "contract": "ZBT_USDT",
+      "binance_symbol": "ZBTUSDT",
+      "base_asset": "ZBT",
+      "quote_volume_24h": 94471261.45804,
+      "price_change_percent_24h": -3.348,
+      "trade_count_24h": 1984981.0,
+      "listing_days": 270.24,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 122.6234
+    },
+    {
+      "contract": "ALLO_USDT",
+      "binance_symbol": "ALLOUSDT",
+      "base_asset": "ALLO",
+      "quote_volume_24h": 238303179.68477,
+      "price_change_percent_24h": -17.916,
+      "trade_count_24h": 5314376.0,
+      "listing_days": 245.14,
+      "meme": false,
+      "subtypes": [
+        "AI"
+      ],
+      "score": 116.3674
+    },
+    {
+      "contract": "LIT_USDT",
+      "binance_symbol": "LITUSDT",
+      "base_asset": "LIT",
+      "quote_volume_24h": 65002362.6704,
+      "price_change_percent_24h": 7.967,
+      "trade_count_24h": 1049870.0,
+      "listing_days": 202.99,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 115.6793
+    },
+    {
+      "contract": "KAITO_USDT",
+      "binance_symbol": "KAITOUSDT",
+      "base_asset": "KAITO",
+      "quote_volume_24h": 51855125.29783,
+      "price_change_percent_24h": 12.808,
+      "trade_count_24h": 1048569.0,
+      "listing_days": 509.18,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 114.0298
+    },
+    {
+      "contract": "TRIA_USDT",
+      "binance_symbol": "TRIAUSDT",
+      "base_asset": "TRIA",
+      "quote_volume_24h": 105072757.36698,
+      "price_change_percent_24h": 13.291,
+      "trade_count_24h": 849996.0,
+      "listing_days": 158.21,
+      "meme": false,
+      "subtypes": [
+        "ALPHA"
+      ],
+      "score": 113.2418
+    },
+    {
+      "contract": "LTC_USDT",
+      "binance_symbol": "LTCUSDT",
+      "base_asset": "LTC",
+      "quote_volume_24h": 48069246.14,
+      "price_change_percent_24h": 2.609,
+      "trade_count_24h": 163735.0,
+      "listing_days": 2378.38,
+      "meme": false,
+      "subtypes": [
+        "PAYMENT"
+      ],
+      "score": 134.5235
+    },
+    {
+      "contract": "DOT_USDT",
+      "binance_symbol": "DOTUSDT",
+      "base_asset": "DOT",
+      "quote_volume_24h": 39205013.322,
+      "price_change_percent_24h": 1.673,
+      "trade_count_24h": 130595.0,
+      "listing_days": 2152.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 133.0136
+    },
+    {
+      "contract": "ARB_USDT",
+      "binance_symbol": "ARBUSDT",
+      "base_asset": "ARB",
+      "quote_volume_24h": 40566589.76731,
+      "price_change_percent_24h": 0.748,
+      "trade_count_24h": 448073.0,
+      "listing_days": 1209.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-2"
+      ],
+      "score": 128.0023
+    },
+    {
+      "contract": "ONDO_USDT",
+      "binance_symbol": "ONDOUSDT",
+      "base_asset": "ONDO",
+      "quote_volume_24h": 40483054.67011,
+      "price_change_percent_24h": 0.319,
+      "trade_count_24h": 223280.0,
+      "listing_days": 906.18,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 125.7984
+    },
+    {
+      "contract": "ATOM_USDT",
+      "binance_symbol": "ATOMUSDT",
+      "base_asset": "ATOM",
+      "quote_volume_24h": 11684555.472,
+      "price_change_percent_24h": 1.17,
+      "trade_count_24h": 66806.0,
+      "listing_days": 2349.21,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 125.525
+    },
+    {
+      "contract": "CRV_USDT",
+      "binance_symbol": "CRVUSDT",
+      "base_asset": "CRV",
+      "quote_volume_24h": 31170667.00411,
+      "price_change_percent_24h": 2.663,
+      "trade_count_24h": 228735.0,
+      "listing_days": 2142.43,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 124.5132
+    },
+    {
+      "contract": "HBAR_USDT",
+      "binance_symbol": "HBARUSDT",
+      "base_asset": "HBAR",
+      "quote_volume_24h": 21245824.30005,
+      "price_change_percent_24h": 0.451,
+      "trade_count_24h": 198874.0,
+      "listing_days": 1945.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 124.1636
+    },
+    {
+      "contract": "TIA_USDT",
+      "binance_symbol": "TIAUSDT",
+      "base_asset": "TIA",
+      "quote_volume_24h": 26573109.8635,
+      "price_change_percent_24h": -0.911,
+      "trade_count_24h": 259108.0,
+      "listing_days": 987.03,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 124.1585
+    },
+    {
+      "contract": "INJ_USDT",
+      "binance_symbol": "INJUSDT",
+      "base_asset": "INJ",
+      "quote_volume_24h": 45137638.0018,
+      "price_change_percent_24h": 6.383,
+      "trade_count_24h": 395843.0,
+      "listing_days": 1428.43,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 123.9431
+    },
+    {
+      "contract": "ETC_USDT",
+      "binance_symbol": "ETCUSDT",
+      "base_asset": "ETC",
+      "quote_volume_24h": 24346204.206,
+      "price_change_percent_24h": 1.266,
+      "trade_count_24h": 140096.0,
+      "listing_days": 2371.39,
+      "meme": false,
+      "subtypes": [
+        "POW"
+      ],
+      "score": 123.9172
+    },
+    {
+      "contract": "JTO_USDT",
+      "binance_symbol": "JTOUSDT",
+      "base_asset": "JTO",
+      "quote_volume_24h": 32714325.4665,
+      "price_change_percent_24h": 3.85,
+      "trade_count_24h": 446630.0,
+      "listing_days": 949.3,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 122.9446
+    },
+    {
+      "contract": "XMR_USDT",
+      "binance_symbol": "XMRUSDT",
+      "base_asset": "XMR",
+      "quote_volume_24h": 22636756.91,
+      "price_change_percent_24h": 2.848,
+      "trade_count_24h": 276870.0,
+      "listing_days": 2353.39,
+      "meme": false,
+      "subtypes": [
+        "POW"
+      ],
+      "score": 122.8639
+    },
+    {
+      "contract": "FET_USDT",
+      "binance_symbol": "FETUSDT",
+      "base_asset": "FET",
+      "quote_volume_24h": 18336558.3284,
+      "price_change_percent_24h": 2.14,
+      "trade_count_24h": 108864.0,
+      "listing_days": 1276.43,
+      "meme": false,
+      "subtypes": [
+        "AI"
+      ],
+      "score": 121.5216
+    },
+    {
+      "contract": "DASH_USDT",
+      "binance_symbol": "DASHUSDT",
+      "base_asset": "DASH",
+      "quote_volume_24h": 16485578.19,
+      "price_change_percent_24h": 2.081,
+      "trade_count_24h": 151190.0,
+      "listing_days": 2352.38,
+      "meme": false,
+      "subtypes": [
+        "POW"
+      ],
+      "score": 121.2995
+    },
+    {
+      "contract": "APT_USDT",
+      "binance_symbol": "APTUSDT",
+      "base_asset": "APT",
+      "quote_volume_24h": 19699433.3563,
+      "price_change_percent_24h": 4.036,
+      "trade_count_24h": 223924.0,
+      "listing_days": 1365.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 121.0048
+    },
+    {
+      "contract": "ETHFI_USDT",
+      "binance_symbol": "ETHFIUSDT",
+      "base_asset": "ETHFI",
+      "quote_volume_24h": 19268377.16644,
+      "price_change_percent_24h": 0.887,
+      "trade_count_24h": 253999.0,
+      "listing_days": 848.07,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 120.9412
+    },
+    {
+      "contract": "LDO_USDT",
+      "binance_symbol": "LDOUSDT",
+      "base_asset": "LDO",
+      "quote_volume_24h": 30777394.0253,
+      "price_change_percent_24h": 7.72,
+      "trade_count_24h": 268768.0,
+      "listing_days": 1392.43,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 120.5415
+    },
+    {
+      "contract": "OP_USDT",
+      "binance_symbol": "OPUSDT",
+      "base_asset": "OP",
+      "quote_volume_24h": 16680160.02798,
+      "price_change_percent_24h": 2.84,
+      "trade_count_24h": 102388.0,
+      "listing_days": 1504.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-2"
+      ],
+      "score": 120.4149
+    },
+    {
+      "contract": "TLM_USDT",
+      "binance_symbol": "TLMUSDT",
+      "base_asset": "TLM",
+      "quote_volume_24h": 12447180.216747,
+      "price_change_percent_24h": -1.87,
+      "trade_count_24h": 206021.0,
+      "listing_days": 1203.72,
+      "meme": false,
+      "subtypes": [
+        "METAVERSE"
+      ],
+      "score": 120.2727
+    },
+    {
+      "contract": "ICP_USDT",
+      "binance_symbol": "ICPUSDT",
+      "base_asset": "ICP",
+      "quote_volume_24h": 13555254.042,
+      "price_change_percent_24h": 2.348,
+      "trade_count_24h": 105618.0,
+      "listing_days": 1810.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 119.7544
+    },
+    {
+      "contract": "ID_USDT",
+      "binance_symbol": "IDUSDT",
+      "base_asset": "ID",
+      "quote_volume_24h": 8904707.69472,
+      "price_change_percent_24h": 0.4,
+      "trade_count_24h": 160742.0,
+      "listing_days": 1209.72,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 119.4877
+    },
+    {
+      "contract": "RIF_USDT",
+      "binance_symbol": "RIFUSDT",
+      "base_asset": "RIF",
+      "quote_volume_24h": 12273912.26353,
+      "price_change_percent_24h": -2.446,
+      "trade_count_24h": 204839.0,
+      "listing_days": 997.2,
+      "meme": false,
+      "subtypes": [
+        "STORAGE"
+      ],
+      "score": 118.8138
+    },
+    {
+      "contract": "SEI_USDT",
+      "binance_symbol": "SEIUSDT",
+      "base_asset": "SEI",
+      "quote_volume_24h": 9836582.60525,
+      "price_change_percent_24h": 1.215,
+      "trade_count_24h": 102034.0,
+      "listing_days": 1062.62,
+      "meme": false,
+      "subtypes": [
+        "LAYER-1"
+      ],
+      "score": 118.7665
+    },
+    {
+      "contract": "GALA_USDT",
+      "binance_symbol": "GALAUSDT",
+      "base_asset": "GALA",
+      "quote_volume_24h": 10568326.545982,
+      "price_change_percent_24h": 2.026,
+      "trade_count_24h": 104725.0,
+      "listing_days": 1761.43,
+      "meme": false,
+      "subtypes": [
+        "GAMING"
+      ],
+      "score": 118.7074
+    },
+    {
+      "contract": "LUMIA_USDT",
+      "binance_symbol": "LUMIAUSDT",
+      "base_asset": "LUMIA",
+      "quote_volume_24h": 22440935.581753,
+      "price_change_percent_24h": 1.77,
+      "trade_count_24h": 574374.0,
+      "listing_days": 573.24,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 118.6842
+    },
+    {
+      "contract": "VANRY_USDT",
+      "binance_symbol": "VANRYUSDT",
+      "base_asset": "VANRY",
+      "quote_volume_24h": 29954864.268402,
+      "price_change_percent_24h": 7.64,
+      "trade_count_24h": 607393.0,
+      "listing_days": 852.99,
+      "meme": false,
+      "subtypes": [
+        "METAVERSE"
+      ],
+      "score": 118.6502
+    },
+    {
+      "contract": "DOGE_USDT",
+      "binance_symbol": "DOGEUSDT",
+      "base_asset": "DOGE",
+      "quote_volume_24h": 296176871.1327,
+      "price_change_percent_24h": 3.71,
+      "trade_count_24h": 679025.0,
+      "listing_days": 2195.34,
+      "meme": true,
+      "subtypes": [
+        "MEME"
+      ],
+      "score": 118.3544
+    },
+    {
+      "contract": "PYTH_USDT",
+      "binance_symbol": "PYTHUSDT",
+      "base_asset": "PYTH",
+      "quote_volume_24h": 8614580.91201,
+      "price_change_percent_24h": -0.191,
+      "trade_count_24h": 167617.0,
+      "listing_days": 965.12,
+      "meme": false,
+      "subtypes": [
+        "INFRASTRUCTURE"
+      ],
+      "score": 118.2421
+    },
+    {
+      "contract": "SKL_USDT",
+      "binance_symbol": "SKLUSDT",
+      "base_asset": "SKL",
+      "quote_volume_24h": 8854915.595295,
+      "price_change_percent_24h": -2.008,
+      "trade_count_24h": 173223.0,
+      "listing_days": 2150.43,
+      "meme": false,
+      "subtypes": [
+        "LAYER-2"
+      ],
+      "score": 118.237
+    },
+    {
+      "contract": "PENDLE_USDT",
+      "binance_symbol": "PENDLEUSDT",
+      "base_asset": "PENDLE",
+      "quote_volume_24h": 9874377.391,
+      "price_change_percent_24h": 3.032,
+      "trade_count_24h": 192126.0,
+      "listing_days": 1082.62,
+      "meme": false,
+      "subtypes": [
+        "DEFI"
+      ],
+      "score": 118.0757
+    }
+  ],
+  "filters": {
+    "binance_market": "USDT-M PERPETUAL",
+    "binance_status": "TRADING",
+    "gate_market": "USDT PERPETUAL",
+    "minimum_listing_days": 90,
+    "minimum_quote_volume_usd": 50000000.0,
+    "maximum_abs_24h_change_percent": 25.0,
+    "exclude_meme_primary": true
+  }
+}

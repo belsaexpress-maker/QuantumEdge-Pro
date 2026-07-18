@@ -5,18 +5,18 @@ export default function MarketTicker({ market }: { market: any }) {
   const eth = find(crypto, "ETHUSDT");
   const bnb = find(crypto, "BNBUSDT");
   const sol = find(crypto, "SOLUSDT");
-
   const items = [btc, eth, bnb, sol].filter(Boolean);
 
   return (
-    <div className="mb-5 overflow-hidden rounded-3xl border border-cyan-400/20 bg-[#070b1f] shadow-xl shadow-cyan-500/5">
-      <div className="grid grid-cols-1 divide-y divide-cyan-400/10 md:grid-cols-4 md:divide-x md:divide-y-0">
+    <div className="market-ticker-v3">
+      <div className="market-ticker-track">
         {items.map((item: any) => (
           <TickerItem key={item.symbol} item={item} />
         ))}
 
         {items.length === 0 && (
-          <div className="p-5 text-sm text-slate-400">
+          <div className="market-ticker-empty">
+            <span className="dashboard-live-dot" />
             Canlı market verisi bekleniyor...
           </div>
         )}
@@ -29,17 +29,17 @@ function TickerItem({ item }: { item: any }) {
   const positive = Number(item.change_24h || 0) >= 0;
 
   return (
-    <div className="flex items-center justify-between gap-4 p-5">
+    <div className="market-ticker-item">
       <div>
-        <p className="font-bold text-white">{item.symbol}</p>
-        <p className="text-xs text-slate-400">{item.name}</p>
+        <strong>{item.symbol}</strong>
+        <small>{item.name}</small>
       </div>
 
-      <div className="text-right">
-        <p className="font-bold text-white">${formatNumber(item.price)}</p>
-        <p className={positive ? "text-sm text-green-400" : "text-sm text-red-400"}>
+      <div>
+        <strong>${formatNumber(item.price)}</strong>
+        <small className={positive ? "is-positive" : "is-negative"}>
           {positive ? "▲" : "▼"} {Number(item.change_24h || 0).toFixed(2)}%
-        </p>
+        </small>
       </div>
     </div>
   );
